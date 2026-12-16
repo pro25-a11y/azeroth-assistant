@@ -1,13 +1,12 @@
 local ADDON, AA = ...
 AA = AA or {}
 _G.AzerothAssistant = AA
-AA.version = "0.1.0"
+AA.version = "0.1.1"
 
 AA.defaults = {
     junk = { enabled = true, announce = true },
     quests = { enabled = true, skipTrivial = true, skipRepeatable = true, skipMultiReward = true },
     translator = { enabled = true, showInChat = true, showWindow = false },
-    leather = { enabled = true },
 }
 
 local function DeepCopy(t)
@@ -60,8 +59,7 @@ local function PrintStatus()
     local function onoff(v) return v and "|cff00ff00ON|r" or "|cffff0000OFF|r" end
     AA.Print("💰 Vente de camelote : " .. onoff(s.junk.enabled)
         .. " | 📜 Quêtes auto : " .. onoff(s.quests.enabled)
-        .. " | 🌍 Traducteur : " .. onoff(s.translator.enabled)
-        .. " | 🐺 Travail du cuir : " .. onoff(s.leather.enabled))
+        .. " | 🌍 Traducteur : " .. onoff(s.translator.enabled))
 end
 
 local function PrintHelp()
@@ -70,7 +68,6 @@ local function PrintHelp()
     print("  |cffffff00/aa junk|r — vente auto de la camelote (on/off)")
     print("  |cffffff00/aa quests|r — acceptation auto des quêtes (on/off)")
     print("  |cffffff00/aa trad|r — traducteur (on/off) ; |cffffff00/aa trad window|r — fenêtre dédiée")
-    print("  |cffffff00/aa craft|r — panneau Travail du cuir")
     print("  |cffffff00/aa protect <lien d'objet ou ID>|r — protéger un objet gris de la vente")
     print("  |cffffff00/aa unprotect <ID ou nom>|r — retirer la protection")
     print("  |cffffff00/aa protectlist|r — liste des objets protégés")
@@ -157,8 +154,6 @@ SlashCmdList["AZEROTHASSISTANT"] = function(msg)
         else
             Toggle("translator", "enabled", "🌍 Traducteur")
         end
-    elseif cmd == "craft" or cmd == "cuir" then
-        AA.ToggleLeatherPanel()
     elseif cmd == "protect" then
         AddProtect(rest)
     elseif cmd == "unprotect" then

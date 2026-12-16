@@ -1,5 +1,7 @@
 # Azeroth Assistant
 
+> v0.1.1 — module Travail du cuir retiré à la demande, dictionnaire de traduction enrichi.
+
 Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — `## Interface: 16001`).
 
 ## Fonctionnalités (v0.1.0)
@@ -22,12 +24,8 @@ Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — 
 - **Mode double** : traductions dans le chat **et/ou** fenêtre dédiée déplaçable (réglable).
 - Messages entrants en anglais affichés avec leur traduction française.
 - `/tr <message>` traduit ton message français en anglais, **avec relecture et modification obligatoires avant envoi** — aucun message n'est envoyé sans ton accord.
-- Dictionnaire embarqué avec vocabulaire WoW (LFG, AFK, BRB, tank, healer, DPS…), protection des liens d'objets.
-- La traduction hors-ligne se fait par dictionnaire (v1) ; un module externe complet est prévu en v2.
-
-### 🐺 Travail du cuir
-- Ouvre ta fenêtre de métier : l'assistant liste les **composants requis** (sacs + banque), ce que tu possèdes, et **ce qu'il te manque** (ex. `Cuir lourd : 7/12 — il te manque 5`).
-- Compte les **recettes réalisables** avec ton inventaire actuel.
+- Dictionnaire embarqué enrichi (phrases complètes, questions, nombres, vocabulaire de groupe et WoW : LFG, AFK, BRB, tank, healer, DPS…), protection des liens d'objets.
+- **Limite connue** : un addon WoW ne peut pas accéder à Internet ; la traduction 100 % complète nécessitera la v2 (programme compagnon sur PC, comme RuneLingo).
 
 ### ⚙️ Profils et réglages
 - Réglages **par personnage** (chaque perso a son propre profil, sauvegardé automatiquement).
@@ -46,7 +44,6 @@ Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — 
 | `/aa quests` | Quêtes automatiques on/off |
 | `/aa trad` | Traducteur on/off |
 | `/aa trad window` | Fenêtre de traduction on/off |
-| `/aa craft` | Panneau Travail du cuir |
 | `/aa protect <lien d'objet ou ID>` | Protéger un objet gris de la vente auto |
 | `/aa unprotect <ID ou nom>` | Retirer une protection |
 | `/aa protectlist` | Lister les objets protégés |
@@ -57,7 +54,7 @@ Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — 
 > Astuce : pour protéger un objet gris, tape `/aa protect ` puis **Maj+clic** sur l'objet dans tes sacs pour coller son lien.
 
 ## Feuille de route
-- v0.2 : dépeçage intelligent (créatures dépeçables et matériaux), traduction via application compagnon.
+- v0.2 : traduction complète via application compagnon sur PC, dépeçage intelligent (créatures dépeçables et matériaux).
 - v0.3 : GPS avancé, grottes cartographiées, cibles de quête, objets interactifs.
 - v0.4 : collections (montures, mascottes, apparences), assistant de progression, alertes.
 
