@@ -1,7 +1,7 @@
 local ADDON, AA = ...
 AA = AA or {}
 _G.AzerothAssistant = AA
-AA.version = "0.1.1"
+AA.version = "0.1.2"
 
 AA.defaults = {
     junk = { enabled = true, announce = true },

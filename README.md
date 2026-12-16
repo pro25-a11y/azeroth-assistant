@@ -1,6 +1,6 @@
 # Azeroth Assistant
 
-> v0.1.1 — module Travail du cuir retiré à la demande, dictionnaire de traduction enrichi.
+> v0.1.2 — module Travail du cuir retiré, dictionnaire enrichi, programme compagnon de traduction complète ajouté (dossier `companion`).
 
 Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — `## Interface: 16001`).
 
@@ -57,6 +57,13 @@ Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — 
 - v0.2 : traduction complète via application compagnon sur PC, dépeçage intelligent (créatures dépeçables et matériaux).
 - v0.3 : GPS avancé, grottes cartographiées, cibles de quête, objets interactifs.
 - v0.4 : collections (montures, mascottes, apparences), assistant de progression, alertes.
+
+## 🌍 Traduction complète : le programme compagnon (v2)
+
+Pour des traductions **100 % complètes** (l'addon seul est limité, WoW interdisant l'accès à Internet aux addons), utilise le programme compagnon : voir **[companion/README.md](companion/README.md)**.
+- Traduction anglaise → française de tout le chat dans une fenêtre dédiée.
+- Tes messages français → anglais, copiés dans le presse-papiers (tu valides toujours ce qui est envoyé).
+- Aucun mot de passe, aucune modification du jeu, code entièrement visible dans ce dépôt.
 
 ## Notes techniques
 - Interface cible : **16001** (client Forever 1.60.x, API Mainline). À ajuster si Forever change de version d'interface.
