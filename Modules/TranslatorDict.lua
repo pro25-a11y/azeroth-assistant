@@ -1,0 +1,315 @@
+local ADDON, AA = ...
+AA = AA or _G.AzerothAssistant
+
+local D = {}
+AA.Dict = D
+
+D.enfrPhrases = {
+    ["can you help me"] = "tu peux m'aider",
+    ["i need help"] = "j'ai besoin d'aide",
+    ["help me"] = "aide-moi",
+    ["help me please"] = "aide-moi s'il te plaît",
+    ["wait for me"] = "attends-moi",
+    ["wait a moment"] = "attends un instant",
+    ["wait a second"] = "attends une seconde",
+    ["follow me"] = "suis-moi",
+    ["come with me"] = "viens avec moi",
+    ["let's go"] = "on y va",
+    ["lets go"] = "on y va",
+    ["be right back"] = "je reviens tout de suite",
+    ["looking for group"] = "recherche de groupe",
+    ["looking for more"] = "recherche de joueurs",
+    ["i am coming"] = "j'arrive",
+    ["i'm coming"] = "j'arrive",
+    ["i am ready"] = "je suis prêt",
+    ["i'm ready"] = "je suis prêt",
+    ["are you ready"] = "es-tu prêt",
+    ["i don't know"] = "je ne sais pas",
+    ["i do not know"] = "je ne sais pas",
+    ["i don't understand"] = "je ne comprends pas",
+    ["i don't speak english"] = "je ne parle pas anglais",
+    ["do you speak french"] = "parles-tu français",
+    ["where are you"] = "où es-tu",
+    ["where is it"] = "où est-il",
+    ["how are you"] = "comment vas-tu",
+    ["thank you very much"] = "merci beaucoup",
+    ["thank you"] = "merci",
+    ["see you later"] = "à plus tard",
+    ["see you soon"] = "à bientôt",
+    ["good luck"] = "bonne chance",
+    ["well done"] = "bien joué",
+    ["good job"] = "bien joué",
+    ["nice to meet you"] = "enchanté",
+    ["my bad"] = "c'est ma faute",
+    ["excuse me"] = "excuse-moi",
+    ["one moment"] = "un instant",
+    ["one second"] = "une seconde",
+    ["right now"] = "tout de suite",
+    ["of course"] = "bien sûr",
+    ["no problem"] = "pas de problème",
+    ["i need to repair my gear"] = "je dois réparer mon équipement",
+    ["i need to repair"] = "je dois réparer",
+    ["i have to go"] = "je dois y aller",
+    ["got to go"] = "je dois y aller",
+    ["gotta go"] = "je dois y aller",
+    ["i'm coming back"] = "je reviens",
+    ["i am back"] = "je suis revenu",
+    ["i'm back"] = "je suis revenu",
+    ["come here"] = "viens ici",
+    ["stay here"] = "reste ici",
+    ["on my way"] = "j'arrive",
+    ["in a minute"] = "dans une minute",
+    ["can you wait"] = "peux-tu attendre",
+    ["do you have"] = "as-tu",
+    ["i don't have"] = "je n'ai pas",
+    ["i need"] = "j'ai besoin",
+    ["i want"] = "je veux",
+    ["do you want"] = "veux-tu",
+    ["let me know"] = "dis-moi",
+    ["summon me"] = "invoque-moi",
+    ["res me"] = "ressuscite-moi",
+    ["run away"] = "fuis",
+    ["watch out"] = "attention",
+    ["be careful"] = "fait attention",
+    ["hold on"] = "tiens bon",
+    ["no worries"] = "pas de souci",
+    ["you're welcome"] = "de rien",
+    ["see you in a bit"] = "à tout à l'heure",
+    ["back in a minute"] = "retour dans une minute",
+}
+
+D.enfrWords = {
+    hello = "bonjour", hi = "salut", hey = "salut", bye = "au revoir", goodbye = "au revoir",
+    thanks = "merci", thx = "merci", ty = "merci", please = "s'il te plaît", pls = "s'il te plaît",
+    plz = "s'il te plaît", sorry = "désolé", yes = "oui", yeah = "oui", no = "non",
+    ok = "d'accord", okay = "d'accord", wait = "attends", ready = "prêt", go = "vas-y",
+    come = "viens", help = "aide", heal = "soigne", run = "cours", stop = "arrête",
+    now = "maintenant", later = "plus tard", soon = "bientôt", group = "groupe",
+    party = "groupe", invite = "invite", loot = "butin", quest = "quête", quests = "quêtes",
+    gear = "équipement", armor = "armure", weapon = "arme", repair = "répare",
+    repairs = "réparations", mount = "monture", guild = "guilde", dungeon = "donjon",
+    level = "niveau", drink = "bois", eat = "mange", gold = "or", silver = "argent",
+    copper = "cuivre", bag = "sac", bags = "sacs", item = "objet", items = "objets",
+    vendor = "marchand", merchant = "marchand", sell = "vends", buy = "achète",
+    price = "prix", cheap = "pas cher", expensive = "cher", friend = "ami",
+    friends = "amis", mate = "pote", guys = "les gars", night = "nuit",
+    today = "aujourd'hui", tomorrow = "demain", minutes = "minutes", minute = "minute",
+    seconds = "secondes", hour = "heure", always = "toujours", maybe = "peut-être",
+    sure = "sûr", good = "bon", great = "génial", nice = "sympa", bad = "mauvais",
+    wrong = "faux", easy = "facile", hard = "difficile", fast = "vite", quick = "rapide",
+    slow = "lent", big = "gros", small = "petit", new = "nouveau", old = "vieux",
+    first = "premier", last = "dernier", here = "ici", there = "là-bas", near = "près",
+    far = "loin", back = "retour", again = "encore", also = "aussi", just = "juste",
+    only = "seulement", because = "parce que", but = "mais", ["and"] = "et", with = "avec",
+    without = "sans", ["for"] = "pour", from = "de", my = "mon", your = "ton", me = "moi",
+    you = "tu", we = "nous", i = "je", am = "suis", is = "est", are = "es",
+    need = "besoin", want = "veux", have = "ai", can = "peux", lfg = "recherche de groupe",
+    afk = "absent", brb = "je reviens", bbiab = "je reviens dans un instant",
+    gtg = "je dois y aller", g2g = "je dois y aller", np = "pas de problème",
+    wtb = "j'achète", wts = "je vends", wtt = "j'échange", btw = "au fait",
+    imo = "à mon avis", omw = "j'arrive", asap = "dès que possible",
+    grats = "félicitations", gratz = "félicitations", gz = "félicitations",
+    lol = "mdr", omg = "oh mon dieu", brt = "je reviens dans une minute",
+    idk = "je ne sais pas", nvm = "tant pis", atm = "actuellement",
+}
+
+D.frenPhrases = {
+    ["attends-moi"] = "wait for me",
+    ["attends un instant"] = "wait a moment",
+    ["attends une seconde"] = "wait a second",
+    ["je dois réparer mon équipement"] = "I need to repair my gear",
+    ["je dois réparer"] = "I need to repair",
+    ["je reviens tout de suite"] = "be right back",
+    ["je reviens dans un instant"] = "I'll be back in a minute",
+    ["je reviens"] = "I'll be right back",
+    ["je dois y aller"] = "I have to go",
+    ["je dois partir"] = "I have to leave",
+    ["on y va"] = "let's go",
+    ["c'est parti"] = "let's go",
+    ["suis-moi"] = "follow me",
+    ["viens avec moi"] = "come with me",
+    ["j'ai besoin d'aide"] = "I need help",
+    ["aide-moi"] = "help me",
+    ["aide-moi s'il te plaît"] = "help me please",
+    ["tu peux m'aider"] = "can you help me",
+    ["peux-tu m'aider"] = "can you help me",
+    ["je suis prêt"] = "I'm ready",
+    ["es-tu prêt"] = "are you ready",
+    ["je ne sais pas"] = "I don't know",
+    ["je ne comprends pas"] = "I don't understand",
+    ["je ne parle pas anglais"] = "I don't speak English",
+    ["parles-tu français"] = "do you speak French",
+    ["où es-tu"] = "where are you",
+    ["où est-il"] = "where is it",
+    ["où est"] = "where is",
+    ["comment vas-tu"] = "how are you",
+    ["merci beaucoup"] = "thank you very much",
+    ["à plus tard"] = "see you later",
+    ["à bientôt"] = "see you soon",
+    ["à tout à l'heure"] = "see you in a bit",
+    ["bonne chance"] = "good luck",
+    ["bien joué"] = "well done",
+    ["bon travail"] = "good job",
+    ["pas de problème"] = "no problem",
+    ["pas de souci"] = "no worries",
+    ["de rien"] = "you're welcome",
+    ["un instant"] = "one moment",
+    ["une seconde"] = "one second",
+    ["tout de suite"] = "right away",
+    ["dans une minute"] = "in a minute",
+    ["j'arrive"] = "I'm on my way",
+    ["viens ici"] = "come here",
+    ["reste ici"] = "stay here",
+    ["as-tu"] = "do you have",
+    ["je n'ai pas"] = "I don't have",
+    ["j'ai besoin"] = "I need",
+    ["je veux"] = "I want",
+    ["veux-tu"] = "do you want",
+    ["recherche de groupe"] = "LFG",
+    ["j'achète"] = "WTB",
+    ["je vends"] = "WTS",
+    ["j'échange"] = "WTT",
+    ["invoque-moi"] = "summon me",
+    ["ressuscite-moi"] = "resurrect me",
+    ["fais attention"] = "be careful",
+    ["faites attention"] = "be careful",
+    ["tiens bon"] = "hold on",
+    ["au fait"] = "by the way",
+    ["à mon avis"] = "in my opinion",
+    ["dès que possible"] = "as soon as possible",
+    ["tant pis"] = "never mind",
+    ["c'est ma faute"] = "my bad",
+    ["bien sûr"] = "of course",
+    ["dis-moi"] = "let me know",
+    ["je suis revenu"] = "I'm back",
+}
+
+D.frenWords = {
+    bonjour = "hello", salut = "hi", coucou = "hi", ["au revoir"] = "goodbye",
+    merci = "thanks", stp = "please", ["désolé"] = "sorry", oui = "yes", non = "no",
+    ["d'accord"] = "alright", attends = "wait", attendez = "wait", ["prêt"] = "ready",
+    ["prête"] = "ready", ["vas-y"] = "go", viens = "come", aide = "help",
+    soigne = "heal", soigneur = "healer", tank = "tank", dps = "dps", cours = "run",
+    fuis = "run", ["arrête"] = "stop", maintenant = "now", groupe = "group",
+    invite = "invite", boss = "boss", butin = "loot", ["quête"] = "quest", ["quêtes"] = "quests",
+    ["équipement"] = "gear", armure = "armour", arme = "weapon", ["répare"] = "repair",
+    monture = "mount", guilde = "guild", donjon = "dungeon", instance = "instance",
+    niveau = "level", bois = "drink", mange = "eat", ["or"] = "gold", argent = "silver",
+    cuivre = "copper", sac = "bag", sacs = "bags", objet = "item", objets = "items",
+    marchand = "vendor", vends = "sell", vend = "sell", ["achète"] = "buy", prix = "price",
+    cher = "expensive", ami = "friend", amie = "friend", pote = "mate",
+    copain = "mate", gars = "guys", nuit = "night", ["aujourd'hui"] = "today",
+    demain = "tomorrow", minute = "minute", minutes = "minutes", toujours = "always",
+    ["peut-être"] = "maybe", bien = "well", ["génial"] = "great", sympa = "nice",
+    mauvais = "bad", facile = "easy", difficile = "hard", vite = "fast",
+    rapide = "quick", lent = "slow", nouveau = "new", vieux = "old",
+    premier = "first", dernier = "last", ici = "here", ["là"] = "there", ["près"] = "near",
+    loin = "far", retour = "back", gauche = "left", droite = "right",
+    nord = "north", sud = "south", est = "east", ouest = "west", et = "and",
+    avec = "with", sans = "without", pour = "for", mon = "my", ton = "your",
+    moi = "me", je = "I", tu = "you", nous = "we", suis = "am", es = "are",
+    est = "is", ai = "have", as = "have", besoin = "need", veux = "want",
+    absent = "AFK", ["félicitations"] = "grats", pardon = "sorry",
+    ["excuse-moi"] = "excuse me", ["enchanté"] = "nice to meet you", super = "great",
+    attention = "careful", fuis = "run",
+}
+
+local function SplitWords(text)
+    local words = {}
+    for token in text:gmatch("%S+") do
+        words[#words + 1] = token
+    end
+    return words
+end
+
+local function CapitalizeLike(original, replacement)
+    if original:sub(1, 1):match("%u") and replacement:sub(1, 1):match("%a") then
+        return replacement:sub(1, 1):upper() .. replacement:sub(2)
+    end
+    return replacement
+end
+
+function D:Translate(text, toFrench)
+    if not text or text == "" then return text, 0 end
+
+    local links = {}
+    text = text:gsub("|c%x+|H.-|h%[.- %]|h|r", function(l)
+        links[#links + 1] = l
+        return " \1" .. #links .. "\1 "
+    end)
+    text = text:gsub("|H.-|h%[.-%]|h", function(l)
+        links[#links + 1] = l
+        return " \1" .. #links .. "\1 "
+    end)
+
+    local phrases = toFrench and self.enfrPhrases or self.frenPhrases
+    local words = toFrench and self.enfrWords or self.frenWords
+
+    local tokens = SplitWords(text)
+    local out = {}
+    local replaced, total = 0, 0
+    local i = 1
+
+    local function clean(token)
+        local pre, core, post = token:match("^(%p*)(.-)(%p*)$")
+        return pre, core, post
+    end
+
+    while i <= #tokens do
+        local matched = false
+        for n = 3, 1, -1 do
+            if i + n - 1 <= #tokens then
+                local cores = {}
+                local firstCore = nil
+                local ok = true
+                for k = 0, n - 1 do
+                    local _, core = clean(tokens[i + k])
+                    if core == "" then ok = false break end
+                    if k == 0 then firstCore = core end
+                    cores[#cores + 1] = core:lower()
+                end
+                if ok then
+                    local phrase = table.concat(cores, " ")
+                    local tr = phrases[phrase] or (n == 1 and words[phrase]) or nil
+                    if tr then
+                        local pre = tokens[i]:match("^(%p*)")
+                        local lastToken = tokens[i + n - 1]
+                        local post = lastToken:match("(%p*)$")
+                        out[#out + 1] = pre .. CapitalizeLike(firstCore, tr) .. post
+                        replaced = replaced + n
+                        total = total + n
+                        i = i + n
+                        matched = true
+                        break
+                    end
+                end
+            end
+        end
+        if not matched then
+            local pre, core, post = clean(tokens[i])
+            if core ~= "" then
+                total = total + 1
+                local tr = words[core:lower()]
+                if tr then
+                    out[#out + 1] = pre .. CapitalizeLike(core, tr) .. post
+                    replaced = replaced + 1
+                else
+                    out[#out + 1] = tokens[i]
+                end
+            else
+                out[#out + 1] = tokens[i]
+            end
+            i = i + 1
+        end
+    end
+
+    local result = table.concat(out, " ")
+    result = result:gsub("%s*\1(%d+)\1%s*", function(idx)
+        return " " .. links[tonumber(idx)] .. " "
+    end)
+    result = result:gsub("^%s+", ""):gsub("%s+$", "")
+    result = result:gsub("%s+([%p])", "%1"):gsub("%s+", " ")
+
+    local ratio = total > 0 and (replaced / total) or 0
+    return result, ratio
+end
