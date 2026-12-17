@@ -181,7 +181,7 @@ local function ChatFilter(_, event, msg, author, ...)
     if type(msg) ~= "string" or msg == "" then return false end
 
     local fr, ratio = AA.Dict:Translate(msg, true)
-    if not fr or fr == msg or ratio < 0.2 then return false end
+    if not fr or fr == msg or ratio < 0.5 then return false end
 
     local s = AA.S().translator
     if s.showWindow then

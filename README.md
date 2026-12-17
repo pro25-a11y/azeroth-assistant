@@ -1,5 +1,7 @@
 # Azeroth Assistant
 
+> v0.2.0 — nouvelle **🧭 Boussole de quêtes** (flèche automatique vers ta quête, `/aa next`), remplace Questie (affichage) et TomTom. Programme compagnon de traduction complète dans le dossier `companion`.
+
 Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — `## Interface: 16001`).
 
 ## Fonctionnalités (v0.1.0)
@@ -22,12 +24,15 @@ Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — 
 - **Mode double** : traductions dans le chat **et/ou** fenêtre dédiée déplaçable (réglable).
 - Messages entrants en anglais affichés avec leur traduction française.
 - `/tr <message>` traduit ton message français en anglais, **avec relecture et modification obligatoires avant envoi** — aucun message n'est envoyé sans ton accord.
-- Dictionnaire embarqué avec vocabulaire WoW (LFG, AFK, BRB, tank, healer, DPS…), protection des liens d'objets.
-- La traduction hors-ligne se fait par dictionnaire (v1) ; un module externe complet est prévu en v2.
+- Dictionnaire embarqué enrichi (phrases complètes, questions, nombres, vocabulaire de groupe et WoW : LFG, AFK, BRB, tank, healer, DPS…), protection des liens d'objets.
+- **Limite connue** : un addon WoW ne peut pas accéder à Internet ; la traduction 100 % complète nécessitera la v2 (programme compagnon sur PC, comme RuneLingo).
 
-### 🐺 Travail du cuir
-- Ouvre ta fenêtre de métier : l'assistant liste les **composants requis** (sacs + banque), ce que tu possèdes, et **ce qu'il te manque** (ex. `Cuir lourd : 7/12 — il te manque 5`).
-- Compte les **recettes réalisables** avec ton inventaire actuel.
+### 🧭 Boussole de quêtes (nouveau — remplace TomTom)
+- La flèche du minimap pointe automatiquement vers la quête que tu viens d'accepter.
+- Quand tu termines une quête, la flèche passe à la suivante toute seule.
+- `/aa next` pour pointer vers la quête suivante de ton journal.
+- **Sur la carte** : le client moderne affiche nativement les quêtes disponibles de ta zone (icône de filtre 👁️ en haut de la carte) — l'assistant n'accepte automatiquement que celles adaptées à ton niveau (jamais les triviales ni répétables).
+- **Griffons, zeppelins, points de tp** : mêmes filtres natifs de la carte (cases « chemins aériens » / « transports »).
 
 ### ⚙️ Profils et réglages
 - Réglages **par personnage** (chaque perso a son propre profil, sauvegardé automatiquement).
@@ -46,10 +51,10 @@ Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — 
 | `/aa quests` | Quêtes automatiques on/off |
 | `/aa trad` | Traducteur on/off |
 | `/aa trad window` | Fenêtre de traduction on/off |
-| `/aa craft` | Panneau Travail du cuir |
 | `/aa protect <lien d'objet ou ID>` | Protéger un objet gris de la vente auto |
 | `/aa unprotect <ID ou nom>` | Retirer une protection |
 | `/aa protectlist` | Lister les objets protégés |
+| `/aa next` | Flèche vers la quête suivante (boussole) |
 | `/aa status` | État des modules |
 | `/tr <message>` | Traduire un message avant envoi |
 | `/aa help` | Aide |
@@ -57,9 +62,16 @@ Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — 
 > Astuce : pour protéger un objet gris, tape `/aa protect ` puis **Maj+clic** sur l'objet dans tes sacs pour coller son lien.
 
 ## Feuille de route
-- v0.2 : dépeçage intelligent (créatures dépeçables et matériaux), traduction via application compagnon.
+- v0.3 : traduction encore plus fluide via l'application compagnon, dépeçage intelligent (créatures dépeçables et matériaux), GPS avancé et grottes cartographiées.
 - v0.3 : GPS avancé, grottes cartographiées, cibles de quête, objets interactifs.
 - v0.4 : collections (montures, mascottes, apparences), assistant de progression, alertes.
+
+## 🌍 Traduction complète : le programme compagnon (v2)
+
+Pour des traductions **100 % complètes** (l'addon seul est limité, WoW interdisant l'accès à Internet aux addons), utilise le programme compagnon : voir **[companion/README.md](companion/README.md)**.
+- Traduction anglaise → française de tout le chat dans une fenêtre dédiée.
+- Tes messages français → anglais, copiés dans le presse-papiers (tu valides toujours ce qui est envoyé).
+- Aucun mot de passe, aucune modification du jeu, code entièrement visible dans ce dépôt.
 
 ## Notes techniques
 - Interface cible : **16001** (client Forever 1.60.x, API Mainline). À ajuster si Forever change de version d'interface.
