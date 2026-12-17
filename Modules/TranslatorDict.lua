@@ -189,6 +189,18 @@ D.enfrWords = {
     ["doesn't"] = "ne fait pas", ["isn't"] = "n'est pas",
     ["aren't"] = "n'es pas", ["didn't"] = "n'ai pas",
     ["wasn't"] = "n'étais pas", going = "vais", does = "fait", doing = "fais",
+    ["this"] = "ce", ["that"] = "ça", ["these"] = "ces", ["those"] = "ces",
+    ["the"] = "le", ["a"] = "un", ["an"] = "un", ["of"] = "de", ["it"] = "ça",
+    ["its"] = "son", ["will"] = "va", ["would"] = "voudrais",
+    ["should"] = "devrais", ["could"] = "pourrais", ["was"] = "était",
+    ["were"] = "étais", ["been"] = "été", ["be"] = "être", ["them"] = "les",
+    ["they"] = "ils", ["their"] = "leur", ["about"] = "sur", ["then"] = "alors",
+    ["than"] = "que", ["so"] = "donc", ["more"] = "plus", ["less"] = "moins",
+    ["get"] = "obtiens", ["got"] = "eu", ["make"] = "fais", ["way"] = "chemin",
+    ["road"] = "route", ["something"] = "quelque chose", ["everything"] = "tout",
+    ["nothing"] = "rien", ["someone"] = "quelqu'un", ["where"] = "où",
+    ["which"] = "lequel", ["very"] = "très", ["really"] = "vraiment",
+    ["still"] = "encore", ["already"] = "déjà", ["there"] = "là-bas",
 }
 
 D.frenPhrases = {
@@ -363,6 +375,11 @@ D.frenWords = {
     donc = "so", alors = "then", ["très"] = "very", beaucoup = "a lot",
     tout = "all", ["même"] = "same", autre = "other", chose = "thing",
     pas = "not", ne = "not",
+    ce = "this", cette = "this", ["ça"] = "that", ces = "these",
+    le = "the", la = "the", les = "the", de = "of", il = "he",
+    elle = "she", ils = "they", ["était"] = "was", que = "that",
+    qui = "who", plus = "more", moins = "less", sera = "will be",
+    son = "his", sa = "his", ses = "his", notre = "our", votre = "your",
 }
 
 local function SplitWords(text)

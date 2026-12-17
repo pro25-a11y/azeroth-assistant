@@ -1,19 +1,15 @@
 ## Interface: 16001
-## Title: Azeroth Assistant
-## Title-frFR: Azeroth Assistant
-## Notes: Assistant de jeu pour WoW Forever : vente de camelote, quêtes, traduction FR<->EN, travail du cuir.
-## Notes-frFR: Assistant de jeu pour WoW Forever : vente de camelote, quêtes, traduction FR<->EN, travail du cuir.
+## Title: Azeroth Translator
+## Title-frFR: Azeroth Translator
+## Notes: Traduction FR<->EN du chat pour WoW Forever, avec fenêtre dédiée et relecture avant envoi.
+## Notes-frFR: Traduction FR<->EN du chat pour WoW Forever, avec fenêtre dédiée et relecture avant envoi.
 ## Author: Antonio
-## Version: 0.2.2
+## Version: 0.3.0
 ## X-Target: WoW Forever (client 1.60.x, API Mainline)
 ## SavedVariables: AzerothAssistantDB
 ## SavedVariablesPerCharacter: AzerothAssistantCharDB
 
 Core\Core.lua
 Core\Config.lua
-Modules\JunkSeller.lua
-Modules\QuestAuto.lua
-Modules\Compass.lua
-Modules\QuestGuide.lua
 Modules\TranslatorDict.lua
 Modules\Translator.lua
