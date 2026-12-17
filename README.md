@@ -1,6 +1,6 @@
 # Azeroth Assistant
 
-> v0.1.2 — module Travail du cuir retiré, dictionnaire enrichi, programme compagnon de traduction complète ajouté (dossier `companion`).
+> v0.2.0 — nouvelle **🧭 Boussole de quêtes** (flèche automatique vers ta quête, `/aa next`), remplace Questie (affichage) et TomTom. Programme compagnon de traduction complète dans le dossier `companion`.
 
 Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — `## Interface: 16001`).
 
@@ -27,6 +27,13 @@ Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — 
 - Dictionnaire embarqué enrichi (phrases complètes, questions, nombres, vocabulaire de groupe et WoW : LFG, AFK, BRB, tank, healer, DPS…), protection des liens d'objets.
 - **Limite connue** : un addon WoW ne peut pas accéder à Internet ; la traduction 100 % complète nécessitera la v2 (programme compagnon sur PC, comme RuneLingo).
 
+### 🧭 Boussole de quêtes (nouveau — remplace TomTom)
+- La flèche du minimap pointe automatiquement vers la quête que tu viens d'accepter.
+- Quand tu termines une quête, la flèche passe à la suivante toute seule.
+- `/aa next` pour pointer vers la quête suivante de ton journal.
+- **Sur la carte** : le client moderne affiche nativement les quêtes disponibles de ta zone (icône de filtre 👁️ en haut de la carte) — l'assistant n'accepte automatiquement que celles adaptées à ton niveau (jamais les triviales ni répétables).
+- **Griffons, zeppelins, points de tp** : mêmes filtres natifs de la carte (cases « chemins aériens » / « transports »).
+
 ### ⚙️ Profils et réglages
 - Réglages **par personnage** (chaque perso a son propre profil, sauvegardé automatiquement).
 - Panneau de configuration `/aa`.
@@ -47,6 +54,7 @@ Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — 
 | `/aa protect <lien d'objet ou ID>` | Protéger un objet gris de la vente auto |
 | `/aa unprotect <ID ou nom>` | Retirer une protection |
 | `/aa protectlist` | Lister les objets protégés |
+| `/aa next` | Flèche vers la quête suivante (boussole) |
 | `/aa status` | État des modules |
 | `/tr <message>` | Traduire un message avant envoi |
 | `/aa help` | Aide |
@@ -54,7 +62,7 @@ Assistant de jeu pour **WoW Forever** (client 1.60.x, API Mainline/Midnight — 
 > Astuce : pour protéger un objet gris, tape `/aa protect ` puis **Maj+clic** sur l'objet dans tes sacs pour coller son lien.
 
 ## Feuille de route
-- v0.2 : traduction complète via application compagnon sur PC, dépeçage intelligent (créatures dépeçables et matériaux).
+- v0.3 : traduction encore plus fluide via l'application compagnon, dépeçage intelligent (créatures dépeçables et matériaux), GPS avancé et grottes cartographiées.
 - v0.3 : GPS avancé, grottes cartographiées, cibles de quête, objets interactifs.
 - v0.4 : collections (montures, mascottes, apparences), assistant de progression, alertes.
 
