@@ -18,13 +18,6 @@ local function ApplyBackdrop(frame)
     frame:SetBackdropColor(0, 0, 0, 0.85)
 end
 
-local function AddSection(y, text)
-    local label = panel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    label:SetPoint("TOPLEFT", panel, "TOPLEFT", 24, y)
-    label:SetText(text)
-    return label
-end
-
 local function AddCheck(y, label, tooltip, getPath)
     checkIndex = checkIndex + 1
     local name = "AACheck" .. checkIndex
@@ -60,23 +53,13 @@ local function RefreshChecks()
         local container, key = entry.getPath(s)
         entry.cb:SetChecked(container[key] and true or false)
     end
-    local protect = AA.db.protect or {}
-    local names = {}
-    local count = 0
-    for _, name in pairs(protect) do
-        count = count + 1
-        if #names < 8 then names[#names + 1] = tostring(name) end
-    end
-    panel.protectText:SetText(count == 0
-        and "🛡️ Aucun objet protégé — /aa protect <lien d'objet>"
-        or ("🛡️ Objets protégés (%d) : %s%s"):format(count, table.concat(names, ", "), count > 8 and "…" or ""))
 end
 
 function AA.OpenConfig()
     if not panel then
         panel = CreateFrame("Frame", "AzerothAssistantConfig", UIParent, backdrop)
         ApplyBackdrop(panel)
-        panel:SetSize(460, 470)
+        panel:SetSize(460, 220)
         panel:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
         panel:SetMovable(true)
         panel:EnableMouse(true)
@@ -97,36 +80,27 @@ function AA.OpenConfig()
         title:SetScript("OnDragStop", function() panel:StopMovingOrSizing() end)
         local titleText = title:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
         titleText:SetAllPoints()
-        titleText:SetText("⚙️ Azeroth Assistant — Réglages (profil : " .. AA.GetProfileName() .. ")")
+        titleText:SetText("🌍 Azeroth Translator — Réglages (profil : " .. AA.GetProfileName() .. ")")
         titleText:SetJustifyH("CENTER")
 
         local close = CreateFrame("Button", nil, panel, "UIPanelCloseButton")
         close:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -2, -2)
         close:SetScript("OnClick", function() panel:Hide() end)
 
-        AddSection(-42, "💰 Vente automatique")
-        AddCheck(-66, "Vendre les objets gris (camelote)", "Vend automatiquement les objets de qualité grise quand tu ouvres un marchand. Les autres qualités ne sont jamais vendues.", function(s) return s.junk, "enabled" end)
-        AddCheck(-98, "Annoncer le total gagné", "Affiche le montant total gagné après la vente.", function(s) return s.junk, "announce" end)
+        local section = panel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+        section:SetPoint("TOPLEFT", panel, "TOPLEFT", 24, -42)
+        section:SetText("🌍 Traducteur FR ↔ EN (anglais britannique)")
 
-        AddSection(-132, "📜 Acceptation des quêtes")
-        AddCheck(-156, "Accepter automatiquement les quêtes normales", "Accepte les quêtes adaptées à ton niveau. Maintiens Maj pour suspendre temporairement.", function(s) return s.quests, "enabled" end)
-        AddCheck(-188, "Ignorer les quêtes triviales (bas niveau)", "Les quêtes triviales ne sont jamais acceptées automatiquement (tu peux les prendre à la main).", function(s) return s.quests, "skipTrivial" end)
-        AddCheck(-220, "Ignorer les quêtes répétables", "Les quêtes répétables, journalières et hebdomadaires ne sont jamais acceptées automatiquement.", function(s) return s.quests, "skipRepeatable" end)
-        AddCheck(-252, "Quêtes à plusieurs récompenses : choix manuel", "Ne valide pas automatiquement les quêtes qui proposent plusieurs récompenses.", function(s) return s.quests, "skipMultiReward" end)
+        AddCheck(-66, "Afficher les traductions dans le chat", "Les messages anglais reçus sont suivis de leur traduction française (dictionnaire embarqué, fiable).", function(s) return s.translator, "showInChat" end)
+        AddCheck(-98, "Afficher la fenêtre dédiée", "Ouvre une fenêtre déplaçable avec les messages traduits.", function(s) return s.translator, "showWindow" end)
+        AddCheck(-130, "Traducteur activé", "Active ou désactive tout le module de traduction.", function(s) return s.translator, "enabled" end)
 
-        AddSection(-286, "🧭 Boussole de quêtes")
-        AddCheck(-310, "Suivre automatiquement la quête (flèche du minimap)", "La flèche pointe vers la dernière quête acceptée et passe à la suivante quand tu termines. /aa next pour changer de quête suivie.", function(s) return s.compass, "autoTrack" end)
-
-        AddSection(-344, "🌍 Traducteur FR ↔ EN (anglais britannique)")
-        AddCheck(-368, "Afficher les traductions dans le chat", "Les messages anglais reçus sont suivis de leur traduction française.", function(s) return s.translator, "showInChat" end)
-        AddCheck(-400, "Afficher la fenêtre dédiée", "Ouvre une fenêtre déplaçable avec les messages traduits.", function(s) return s.translator, "showWindow" end)
-        AddCheck(-432, "Traducteur activé", "Active ou désactive tout le module de traduction.", function(s) return s.translator, "enabled" end)
-
-        panel.protectText = panel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-        panel.protectText:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 16, 14)
-        panel.protectText:SetWidth(420)
-        panel.protectText:SetJustifyH("LEFT")
-        panel.protectText:SetWordWrap(true)
+        local hint = panel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+        hint:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 16, 12)
+        hint:SetWidth(420)
+        hint:SetJustifyH("LEFT")
+        hint:SetWordWrap(true)
+        hint:SetText("/tr <message> pour traduire avant envoi — traduction complète : lance le programme compagnon (dossier companion).")
 
         panel:SetScript("OnShow", RefreshChecks)
     end
