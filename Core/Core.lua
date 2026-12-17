@@ -1,7 +1,7 @@
 local ADDON, AA = ...
 AA = AA or {}
 _G.AzerothAssistant = AA
-AA.version = "0.2.1"
+AA.version = "0.2.2"
 
 AA.defaults = {
     junk = { enabled = true, announce = true },
@@ -198,6 +198,10 @@ loader:SetScript("OnEvent", function(_, event, name)
         AzerothAssistantCharDB = AzerothAssistantCharDB or {}
         AA.charDB = AzerothAssistantCharDB
         AA.S()
-        AA.Print("v" .. AA.version .. " chargé — profil « " .. AA.GetProfileName() .. " ». Tape /aa pour les réglages.")
+        if not (AA.Dict and AA.Dict.Translate) then
+            AA.Print("⚠ Dictionnaire de traduction non chargé — vérifie qu'il n'y a qu'UN SEUL dossier AzerothAssistant dans Interface\\AddOns (pas de doublon, pas d'espace dans le nom).")
+        else
+            AA.Print("v" .. AA.version .. " chargé — profil « " .. AA.GetProfileName() .. " ». Tape /aa pour les réglages.")
+        end
     end
 end)

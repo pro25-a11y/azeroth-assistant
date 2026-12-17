@@ -4,7 +4,7 @@
 ## Notes: Assistant de jeu pour WoW Forever : vente de camelote, quêtes, traduction FR<->EN, travail du cuir.
 ## Notes-frFR: Assistant de jeu pour WoW Forever : vente de camelote, quêtes, traduction FR<->EN, travail du cuir.
 ## Author: Antonio
-## Version: 0.2.1
+## Version: 0.2.2
 ## X-Target: WoW Forever (client 1.60.x, API Mainline)
 ## SavedVariables: AzerothAssistantDB
 ## SavedVariablesPerCharacter: AzerothAssistantCharDB

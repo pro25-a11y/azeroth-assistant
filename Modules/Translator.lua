@@ -161,6 +161,10 @@ local function OpenReview()
 end
 
 function AA.OpenTranslationReview(originalFrench)
+    if not (AA.Dict and AA.Dict.Translate) then
+        AA.Print("⚠ Dictionnaire de traduction indisponible — vérifie l'installation de l'addon.")
+        return
+    end
     OpenReview()
     local en = AA.Dict:Translate(originalFrench, false)
     review.original:SetText(originalFrench)
@@ -177,6 +181,7 @@ local CHAT_EVENTS = {
 }
 
 local function ChatFilter(_, event, msg, author, ...)
+    if not (AA.Dict and AA.Dict.Translate) then return false end
     if not AA.db or not AA.S().translator.enabled then return false end
     if type(msg) ~= "string" or msg == "" then return false end
 
