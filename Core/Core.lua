@@ -1,7 +1,7 @@
 local ADDON, AA = ...
 AA = AA or {}
 _G.AzerothAssistant = AA
-AA.version = "0.2.0"
+AA.version = "0.2.2"
 
 AA.defaults = {
     junk = { enabled = true, announce = true },
@@ -71,6 +71,7 @@ local function PrintHelp()
     print("  |cffffff00/aa quests|r — acceptation auto des quêtes (on/off)")
     print("  |cffffff00/aa trad|r — traducteur (on/off) ; |cffffff00/aa trad window|r — fenêtre dédiée")
     print("  |cffffff00/aa next|r — flèche vers la quête suivante (boussole)")
+    print("  |cffffff00/aa guide|r — panneau Guide de quêtes (à côté de la carte)")
     print("  |cffffff00/aa protect <lien d'objet ou ID>|r — protéger un objet gris de la vente")
     print("  |cffffff00/aa unprotect <ID ou nom>|r — retirer la protection")
     print("  |cffffff00/aa protectlist|r — liste des objets protégés")
@@ -159,6 +160,8 @@ SlashCmdList["AZEROTHASSISTANT"] = function(msg)
         end
     elseif cmd == "next" or cmd == "suivant" then
         AA.CycleQuest()
+    elseif cmd == "guide" then
+        AA.ToggleQuestGuide()
     elseif cmd == "protect" then
         AddProtect(rest)
     elseif cmd == "unprotect" then
@@ -195,6 +198,10 @@ loader:SetScript("OnEvent", function(_, event, name)
         AzerothAssistantCharDB = AzerothAssistantCharDB or {}
         AA.charDB = AzerothAssistantCharDB
         AA.S()
-        AA.Print("v" .. AA.version .. " chargé — profil « " .. AA.GetProfileName() .. " ». Tape /aa pour les réglages.")
+        if not (AA.Dict and AA.Dict.Translate) then
+            AA.Print("⚠ Dictionnaire de traduction non chargé — vérifie qu'il n'y a qu'UN SEUL dossier AzerothAssistant dans Interface\\AddOns (pas de doublon, pas d'espace dans le nom).")
+        else
+            AA.Print("v" .. AA.version .. " chargé — profil « " .. AA.GetProfileName() .. " ». Tape /aa pour les réglages.")
+        end
     end
 end)

@@ -338,9 +338,9 @@ D.frenWords = {
     quoi = "what", quand = "when", pourquoi = "why", qui = "who",
     comment = "how", eau = "water", nourriture = "food", mana = "mana",
     vie = "health", potion = "potion", bandage = "bandage",
-    invoque = "summon", portail = "portal", fantôme = "ghost",
+    invoque = "summon", portail = "portal", ["fantôme"] = "ghost",
     cadavre = "corpse", ressuscite = "resurrect", mort = "dead",
-    vivant = "alive", perdu = "lost", trouvé = "found", trouve = "find",
+    vivant = "alive", perdu = "lost", ["trouvé"] = "found", trouve = "find",
     regarde = "look", vois = "see", sais = "know", pense = "think",
     dis = "say", parle = "speak", ["écoute"] = "listen",
     entends = "hear", comprend = "understand", retiens = "remember",
@@ -360,8 +360,8 @@ D.frenWords = {
     mille = "thousand", gens = "people", joueur = "player",
     joueurs = "players", ["tout le monde"] = "everyone",
     ["quelqu'un"] = "somebody", personne = "nobody", chef = "leader",
-    donc = "so", alors = "then", très = "very", beaucoup = "a lot",
-    tout = "all", même = "same", autre = "other", chose = "thing",
+    donc = "so", alors = "then", ["très"] = "very", beaucoup = "a lot",
+    tout = "all", ["même"] = "same", autre = "other", chose = "thing",
     pas = "not", ne = "not",
 }
 
